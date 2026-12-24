@@ -40,6 +40,22 @@
 \end{minipage}\par
 {\large\color{sage}#2}\par\vspace{9pt}
 }
+\newcommand{\recipeheadersmall}[5]{%
+\phantomsection\addcontentsline{toc}{section}{#1}%
+\noindent
+\begin{minipage}[b]{0.48\linewidth}
+{\fontsize{18}{20}\selectfont\bfseries #1}\par
+\end{minipage}%
+\hfill
+\begin{minipage}[b]{0.50\linewidth}
+\raggedleft
+{\small
+\textbf{\color{sage}\faIcon{clock}}~#3\quad
+\textbf{\color{sage}\faIcon{utensils}}~#4\quad
+\textbf{\color{sage}\faIcon{link}}~#5}
+\end{minipage}\par
+{\large\color{sage}#2}\par\vspace{9pt}
+}
 \begin{document}
 \begin{titlepage}
 \thispagestyle{empty}
@@ -63,27 +79,19 @@
 
 \renewcommand*\contentsname{}
 
-%************************************* added
-
-
-\newcommand*{\setupTOC}{%
-\titleformat{\chapter}{}{}{0pt}{} 
-
-\titlespacing*{\chapter}{0pt}
-{*7} %  % vertical space before the title <<<<<<<<<<
-{*-15}  %  idem after title (in ex units + glue) <<<<<<<<<<<
-}
-%*************************************
-
 \begin{center}  
 {\Large \bfseries TABLE OF CONTENTS\bigskip}    
 \end{center}
 
+\setlength{\columnsep}{4em}
 \begin{multicols}{2}
-{\setupTOC  \tableofcontents}
+\makeatletter
+{\renewcommand{\addvspace}[1]{}\@starttoc{toc}}
+\makeatother
 \end{multicols}
 
 %\tableofcontents
 \clearpage
 \input{recipes/japchae/japchae.tex}
+\input{recipes/banana-latte/banana-latte.tex}
 \end{document}
